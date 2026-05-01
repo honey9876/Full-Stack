@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Stack Web Development — Course Syllabus</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B3E;
+    --navy-light: #1A2F5A;
+    --gold: #C89B3C;
+    --gold-light: #E8BE6A;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE0;
+    --text: #1C1C1E;
+    --text-muted: #5A5A6E;
+    --text-light: #8A8A9A;
+    --white: #FFFFFF;
+    --accent-teal: #1D6A72;
+    --accent-orange: #C05621;
+    --border: #DDD8CE;
+  }
+
+  @media print {
+    body { background: white !important; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+    .module-card { break-inside: avoid; }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(200,155,60,0.04) 40px, rgba(200,155,60,0.04) 80px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px);
+  }
+
+  .cover-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 56px 64px 52px;
+    max-width: 900px;
+  }
+
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,155,60,0.15);
+    border: 1px solid rgba(200,155,60,0.4);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+
+  .cover-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    display: inline-block;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .cover h1 span {
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 64px;
+    display: flex;
+    gap: 0;
+  }
+
+  .stat-pill {
+    padding: 18px 36px 18px 0;
+    margin-right: 36px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-pill:last-child { border-right: none; margin-right: 0; }
+
+  .stat-icon {
+    width: 36px; height: 36px;
+    background: var(--cream-dark);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .stat-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+
+  .section-header:first-child { margin-top: 0; }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    background: rgba(200,155,60,0.1);
+    border: 1px solid rgba(200,155,60,0.25);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── MODULE CARD ── */
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .module-head {
+    display: flex;
+    align-items: center;
+    padding: 18px 22px;
+    gap: 14px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .module-num {
+    width: 38px; height: 38px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .module-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.2px;
+  }
+
+  .module-subtitle {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  .module-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-tool    { background: #EEF2FF; color: #4338CA; }
+  .badge-lang    { background: #ECFDF5; color: #065F46; }
+  .badge-backend { background: #FFF7ED; color: #92400E; }
+  .badge-db      { background: #F0FDF4; color: #14532D; }
+  .badge-deploy  { background: #FDF4FF; color: #6B21A8; }
+  .badge-library { background: #FEF2F2; color: #991B1B; }
+  .badge-testing { background: #F0F9FF; color: #0C4A6E; }
+
+  .module-body {
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+  }
+
+  .topics-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .topics-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .topic-tag {
+    font-size: 12px;
+    background: var(--cream);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .practical-box {
+    min-width: 160px;
+    max-width: 180px;
+  }
+
+  .practical-inner {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .practical-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 8px;
+  }
+
+  .practical-item {
+    font-size: 11px;
+    color: var(--white);
+    font-weight: 500;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .practical-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .pi-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ── */
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .project-card.frontend::before { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
+  .project-card.fullstack::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--cream-dark);
+    position: absolute;
+    top: 8px; right: 20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .project-type {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .project-features {
+    margin-bottom: 16px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 3px 0;
+  }
+
+  .feature-check {
+    width: 16px; height: 16px;
+    background: #ECFDF5;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .feature-check::after {
+    content: '✓';
+    font-size: 9px;
+    color: #065F46;
+    font-weight: 700;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .tech-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 24px; }
+
+  .sidebar-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .sidebar-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .index-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .index-item:last-child { border-bottom: none; }
+
+  .index-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 500;
+    min-width: 22px;
+  }
+
+  .index-name {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 400;
+    flex: 1;
+  }
+
+  .index-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  /* Outcome card */
+  .outcome-card {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .outcome-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+
+  .outcome-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+  .outcome-item:last-child { border-bottom: none; }
+
+  .outcome-arrow {
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  /* Deliverables */
+  .deliverable-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--cream);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--gold);
+  }
+  .deliverable-item:last-child { margin-bottom: 0; }
+
+  .del-icon { font-size: 16px; }
+
+  .del-text {
+    font-size: 12.5px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Teaching tips */
+  .tip-card {
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+
+  .tip-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 4px 0;
+  }
+
+  .tip-bullet {
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    font-size: 11px;
+    padding: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer strong { color: rgba(255,255,255,0.8); }
+</style>
+</head>
+<body>
+
+<!-- ─── COVER ─── -->
+<div class="cover">
+  <div class="cover-accent"></div>
+  <div class="cover-pattern"></div>
+  <div class="cover-content">
+    <div class="cover-tag">
+      <span class="cover-dot"></span>
+      Official Course Syllabus — Internship Program
+    </div>
+    <h1>Full Stack Web<span>Development</span></h1>
+    <p style="color:rgba(255,255,255,0.6); font-size:15px; max-width:520px; margin-top:12px;">
+      A structured, hands-on curriculum covering tools, languages, frameworks, and real-world project deployment.
+    </p>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <span class="meta-label">Total Modules</span>
+        <span class="meta-value">12 Modules</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Projects</span>
+        <span class="meta-value">3 Major Projects</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">MERN + Tools</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Level</span>
+        <span class="meta-value">Beginner → Intermediate</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── STATS BAR ─── -->
+<div class="stats-bar">
+  <div class="stat-pill">
+    <div class="stat-icon">🛠️</div>
+    <div>
+      <div class="stat-num">12</div>
+      <div class="stat-desc">Modules</div>
+    </div>
+  </div>
+  <div class="stat-pill">
+    <div class="stat-icon">💻</div>
+    <div>
+      <div class="stat-num">12+</div>
+      <div class="stat-desc">Practicals</div>
+    </div>
+  </div>
+  <div class="stat-pill">
+    <div class="stat-icon">🚀</div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-desc">Live Projects</div>
+    </div>
+  </div>
+  <div class="stat-pill">
+    <div class="stat-icon">☁️</div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-desc">Deployments</div>
+    </div>
+  </div>
+  <div class="stat-pill">
+    <div class="stat-icon">📦</div>
+    <div>
+      <div class="stat-num">5</div>
+      <div class="stat-desc">Deliverables</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<div class="main">
+
+  <!-- LEFT COLUMN -->
+  <div class="content">
+
+    <!-- TOOLS SECTION -->
+    <div class="section-header">
+      <span class="section-number">§ 01</span>
+      <span class="section-title">Development Tools</span>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- VS Code -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">01</div>
+        <div>
+          <div class="module-title">Visual Studio Code</div>
+          <div class="module-subtitle">Editor Setup & Workflow</div>
+        </div>
+        <span class="module-badge badge-tool">Tool</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Installation</span>
+            <span class="topic-tag">Folder Opening</span>
+            <span class="topic-tag">File Creation</span>
+            <span class="topic-tag">Extensions</span>
+            <span class="topic-tag">Integrated Terminal</span>
+            <span class="topic-tag">Themes</span>
+            <span class="topic-tag">Shortcuts</span>
+            <span class="topic-tag">Live Server</span>
+            <span class="topic-tag">Debugging Basics</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Create first project folder</div>
+            <div class="practical-item"><span class="pi-dot"></span>Run HTML page via Live Server</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GitHub -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">02</div>
+        <div>
+          <div class="module-title">GitHub & Git</div>
+          <div class="module-subtitle">Version Control & Collaboration</div>
+        </div>
+        <span class="module-badge badge-tool">Tool</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Git Installation</span>
+            <span class="topic-tag">Account Setup</span>
+            <span class="topic-tag">Repository Creation</span>
+            <span class="topic-tag">Clone Repo</span>
+            <span class="topic-tag">Commit Changes</span>
+            <span class="topic-tag">Push Code</span>
+            <span class="topic-tag">Pull Code</span>
+            <span class="topic-tag">Branching Basics</span>
+            <span class="topic-tag">README.md</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Upload portfolio project to GitHub</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRONTEND SECTION -->
+    <div class="section-header">
+      <span class="section-number">§ 02</span>
+      <span class="section-title">Frontend Development</span>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- HTML -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">03</div>
+        <div>
+          <div class="module-title">HTML</div>
+          <div class="module-subtitle">HyperText Markup Language</div>
+        </div>
+        <span class="module-badge badge-lang">Language</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">HTML Structure</span>
+            <span class="topic-tag">Head & Body</span>
+            <span class="topic-tag">Heading Tags</span>
+            <span class="topic-tag">Paragraph</span>
+            <span class="topic-tag">Anchor Tag</span>
+            <span class="topic-tag">Image Tag</span>
+            <span class="topic-tag">Lists</span>
+            <span class="topic-tag">Tables</span>
+            <span class="topic-tag">Forms</span>
+            <span class="topic-tag">Input Types</span>
+            <span class="topic-tag">Semantic Tags</span>
+            <span class="topic-tag">iframe</span>
+            <span class="topic-tag">Audio / Video</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Student Registration Form</div>
+            <div class="practical-item"><span class="pi-dot"></span>Resume Webpage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">04</div>
+        <div>
+          <div class="module-title">CSS</div>
+          <div class="module-subtitle">Cascading Style Sheets</div>
+        </div>
+        <span class="module-badge badge-lang">Language</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Selectors</span>
+            <span class="topic-tag">Colors</span>
+            <span class="topic-tag">Background</span>
+            <span class="topic-tag">Margin & Padding</span>
+            <span class="topic-tag">Border</span>
+            <span class="topic-tag">Font Styling</span>
+            <span class="topic-tag">Display Property</span>
+            <span class="topic-tag">Flexbox</span>
+            <span class="topic-tag">Grid Basics</span>
+            <span class="topic-tag">Animations</span>
+            <span class="topic-tag">Media Queries</span>
+            <span class="topic-tag">Responsive Design</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Responsive Navbar</div>
+            <div class="practical-item"><span class="pi-dot"></span>Card Design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">05</div>
+        <div>
+          <div class="module-title">JavaScript</div>
+          <div class="module-subtitle">Core Programming & DOM</div>
+        </div>
+        <span class="module-badge badge-lang">Language</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Variables</span>
+            <span class="topic-tag">Datatypes</span>
+            <span class="topic-tag">Operators</span>
+            <span class="topic-tag">Conditions</span>
+            <span class="topic-tag">Loops</span>
+            <span class="topic-tag">Functions</span>
+            <span class="topic-tag">Arrays</span>
+            <span class="topic-tag">Objects</span>
+            <span class="topic-tag">DOM Manipulation</span>
+            <span class="topic-tag">Events</span>
+            <span class="topic-tag">LocalStorage</span>
+            <span class="topic-tag">JSON</span>
+            <span class="topic-tag">Async / Await</span>
+            <span class="topic-tag">Fetch API</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Todo App</div>
+            <div class="practical-item"><span class="pi-dot"></span>Weather App</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKEND SECTION -->
+    <div class="section-header">
+      <span class="section-number">§ 03</span>
+      <span class="section-title">Backend Development</span>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- Node.js -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">06</div>
+        <div>
+          <div class="module-title">Node.js</div>
+          <div class="module-subtitle">Server-Side JavaScript Runtime</div>
+        </div>
+        <span class="module-badge badge-backend">Backend</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Node Introduction</span>
+            <span class="topic-tag">npm</span>
+            <span class="topic-tag">package.json</span>
+            <span class="topic-tag">Modules</span>
+            <span class="topic-tag">File System</span>
+            <span class="topic-tag">HTTP Server</span>
+            <span class="topic-tag">Nodemon</span>
+            <span class="topic-tag">Environment Variables</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Create first backend server</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Express -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">07</div>
+        <div>
+          <div class="module-title">Express.js</div>
+          <div class="module-subtitle">Web Framework for Node</div>
+        </div>
+        <span class="module-badge badge-backend">Backend</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Express Setup</span>
+            <span class="topic-tag">Routing</span>
+            <span class="topic-tag">Middleware</span>
+            <span class="topic-tag">Request & Response</span>
+            <span class="topic-tag">REST API</span>
+            <span class="topic-tag">CRUD Operations</span>
+            <span class="topic-tag">Error Handling</span>
+            <span class="topic-tag">API Testing</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Student CRUD API</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MongoDB -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">08</div>
+        <div>
+          <div class="module-title">MongoDB</div>
+          <div class="module-subtitle">NoSQL Database</div>
+        </div>
+        <span class="module-badge badge-db">Database</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Database Basics</span>
+            <span class="topic-tag">Collections</span>
+            <span class="topic-tag">Documents</span>
+            <span class="topic-tag">MongoDB Atlas</span>
+            <span class="topic-tag">CRUD Operations</span>
+            <span class="topic-tag">Mongoose</span>
+            <span class="topic-tag">Schema</span>
+            <span class="topic-tag">Model</span>
+            <span class="topic-tag">Validation</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>User Database setup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REACT SECTION -->
+    <div class="section-header">
+      <span class="section-number">§ 04</span>
+      <span class="section-title">Frontend Framework</span>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- React -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">09</div>
+        <div>
+          <div class="module-title">React</div>
+          <div class="module-subtitle">Component-Based UI Library</div>
+        </div>
+        <span class="module-badge badge-library">Library</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">React Setup</span>
+            <span class="topic-tag">Components</span>
+            <span class="topic-tag">JSX</span>
+            <span class="topic-tag">Props</span>
+            <span class="topic-tag">State</span>
+            <span class="topic-tag">useState</span>
+            <span class="topic-tag">useEffect</span>
+            <span class="topic-tag">Forms</span>
+            <span class="topic-tag">API Integration</span>
+            <span class="topic-tag">Conditional Rendering</span>
+            <span class="topic-tag">React Router Basics</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Counter App</div>
+            <div class="practical-item"><span class="pi-dot"></span>User Dashboard</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLS & DEPLOY SECTION -->
+    <div class="section-header">
+      <span class="section-number">§ 05</span>
+      <span class="section-title">Testing & Deployment</span>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- Postman -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">10</div>
+        <div>
+          <div class="module-title">Postman</div>
+          <div class="module-subtitle">API Testing Tool</div>
+        </div>
+        <span class="module-badge badge-testing">Testing</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">API Testing</span>
+            <span class="topic-tag">GET Request</span>
+            <span class="topic-tag">POST Request</span>
+            <span class="topic-tag">PUT Request</span>
+            <span class="topic-tag">DELETE Request</span>
+            <span class="topic-tag">Headers</span>
+            <span class="topic-tag">Token Testing</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Test backend APIs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Render -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">11</div>
+        <div>
+          <div class="module-title">Render</div>
+          <div class="module-subtitle">Backend Deployment Platform</div>
+        </div>
+        <span class="module-badge badge-deploy">Deploy</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Backend Deployment</span>
+            <span class="topic-tag">Environment Variables</span>
+            <span class="topic-tag">Database Connection</span>
+            <span class="topic-tag">API Hosting</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Deploy Node.js backend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vercel -->
+    <div class="module-card">
+      <div class="module-head">
+        <div class="module-num">12</div>
+        <div>
+          <div class="module-title">Vercel</div>
+          <div class="module-subtitle">Frontend Deployment Platform</div>
+        </div>
+        <span class="module-badge badge-deploy">Deploy</span>
+      </div>
+      <div class="module-body">
+        <div>
+          <div class="topics-label">Topics</div>
+          <div class="topics-grid">
+            <span class="topic-tag">Frontend Deployment</span>
+            <span class="topic-tag">React Deployment</span>
+            <span class="topic-tag">Domain Basics</span>
+            <span class="topic-tag">Build Process</span>
+          </div>
+        </div>
+        <div class="practical-box">
+          <div class="practical-inner">
+            <div class="practical-label">Practical</div>
+            <div class="practical-item"><span class="pi-dot"></span>Deploy React app live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECTS ── -->
+    <div class="section-header">
+      <span class="section-number">§ 06</span>
+      <span class="section-title">Major Projects</span>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="project-card frontend">
+      <div class="project-num">01</div>
+      <div class="project-type">Project 1 — Frontend</div>
+      <div class="project-name">Responsive Portfolio Website</div>
+      <div class="project-features">
+        <div class="feature-item"><div class="feature-check"></div>Home section</div>
+        <div class="feature-item"><div class="feature-check"></div>About section</div>
+        <div class="feature-item"><div class="feature-check"></div>Skills section</div>
+        <div class="feature-item"><div class="feature-check"></div>Projects section</div>
+        <div class="feature-item"><div class="feature-check"></div>Contact form</div>
+        <div class="feature-item"><div class="feature-check"></div>Fully responsive design</div>
+      </div>
+      <div class="tech-stack">
+        <span class="tech-pill">HTML</span>
+        <span class="tech-pill">CSS</span>
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">Flexbox</span>
+        <span class="tech-pill">Media Queries</span>
+        <span class="tech-pill">DOM</span>
+        <span class="tech-pill">Animations</span>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card fullstack">
+      <div class="project-num">02</div>
+      <div class="project-type">Project 2 — Full Stack</div>
+      <div class="project-name">Task Management System</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-bottom: 16px;">
+        <div class="feature-item"><div class="feature-check"></div>User Signup / Login</div>
+        <div class="feature-item"><div class="feature-check"></div>JWT Authentication</div>
+        <div class="feature-item"><div class="feature-check"></div>Add Task</div>
+        <div class="feature-item"><div class="feature-check"></div>Edit Task</div>
+        <div class="feature-item"><div class="feature-check"></div>Delete Task</div>
+        <div class="feature-item"><div class="feature-check"></div>Mark as Complete</div>
+        <div class="feature-item"><div class="feature-check"></div>Responsive UI</div>
+      </div>
+      <div class="tech-stack">
+        <span class="tech-pill">React.js</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">Express.js</span>
+        <span class="tech-pill">MongoDB</span>
+        <span class="tech-pill">JWT</span>
+        <span class="tech-pill">Render</span>
+        <span class="tech-pill">Vercel</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card" style="border-top: 3px solid #1D9E75;">
+      <div class="project-num">03</div>
+      <div class="project-type">Project 3 — Full Stack</div>
+      <div class="project-name">Student Management System</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-bottom: 16px;">
+        <div class="feature-item"><div class="feature-check"></div>Add / View Students</div>
+        <div class="feature-item"><div class="feature-check"></div>Edit Student Details</div>
+        <div class="feature-item"><div class="feature-check"></div>Delete Student Record</div>
+        <div class="feature-item"><div class="feature-check"></div>Search & Filter</div>
+        <div class="feature-item"><div class="feature-check"></div>Marks / Grade Entry</div>
+        <div class="feature-item"><div class="feature-check"></div>Admin Login (JWT)</div>
+        <div class="feature-item"><div class="feature-check"></div>Responsive Dashboard</div>
+      </div>
+      <div class="tech-stack">
+        <span class="tech-pill">React.js</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">Express.js</span>
+        <span class="tech-pill">MongoDB</span>
+        <span class="tech-pill">Mongoose</span>
+        <span class="tech-pill">JWT</span>
+        <span class="tech-pill">Render</span>
+        <span class="tech-pill">Vercel</span>
+      </div>
+    </div>
+
+    <!-- Teaching Tips -->
+    <div class="section-header">
+      <span class="section-number">§ 07</span>
+      <span class="section-title">Teaching Methodology</span>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">Every Class Includes</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0 24px;">
+        <div class="tip-item"><span class="tip-bullet">→</span>Theory + Practical session</div>
+        <div class="tip-item"><span class="tip-bullet">→</span>Live coding demonstration</div>
+        <div class="tip-item"><span class="tip-bullet">→</span>Real errors shown & debugged</div>
+        <div class="tip-item"><span class="tip-bullet">→</span>Assignment given</div>
+        <div class="tip-item"><span class="tip-bullet">→</span>GitHub upload required</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Course Index</div>
+      <a class="index-item"><span class="index-num">01</span><span class="index-name">VS Code</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">02</span><span class="index-name">GitHub</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">03</span><span class="index-name">HTML</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">04</span><span class="index-name">CSS</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">05</span><span class="index-name">JavaScript</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">06</span><span class="index-name">Node.js</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">07</span><span class="index-name">Express.js</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">08</span><span class="index-name">MongoDB</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">09</span><span class="index-name">React</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">10</span><span class="index-name">Postman</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">11</span><span class="index-name">Render</span><span class="index-dot"></span></a>
+      <a class="index-item"><span class="index-num">12</span><span class="index-name">Vercel</span><span class="index-dot"></span></a>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-title">Internship Outcomes</div>
+      <div class="outcome-item"><span class="outcome-arrow">→</span>Full stack web basics</div>
+      <div class="outcome-item"><span class="outcome-arrow">→</span>REST API development</div>
+      <div class="outcome-item"><span class="outcome-arrow">→</span>Cloud deployment skills</div>
+      <div class="outcome-item"><span class="outcome-arrow">→</span>GitHub workflow</div>
+      <div class="outcome-item"><span class="outcome-arrow">→</span>Real project building</div>
+      <div class="outcome-item"><span class="outcome-arrow">→</span>Industry development flow</div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Final Deliverables</div>
+      <div class="deliverable-item">
+        <span class="del-icon">📁</span>
+        <span class="del-text">GitHub Repositories</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="del-icon">🌐</span>
+        <span class="del-text">Live Deployed Project</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="del-icon">📄</span>
+        <span class="del-text">Updated Resume</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="del-icon">💼</span>
+        <span class="del-text">LinkedIn Profile</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="del-icon">🎤</span>
+        <span class="del-text">Final Project Presentation</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card" style="background:var(--cream-dark);">
+      <div class="sidebar-title">Technology Stack</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">HTML5</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">CSS3</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">JavaScript</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">React.js</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">Node.js</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">Express.js</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">MongoDB</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">Git</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">Postman</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">Vercel</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">Render</span>
+        <span style="font-size:11px; background:var(--white); border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-weight:500;">VS Code</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Full Stack Web Development — Internship Program Syllabus</strong> &nbsp;·&nbsp;
+  MERN Stack &nbsp;·&nbsp; 12 Modules &nbsp;·&nbsp; 2 Projects &nbsp;·&nbsp; Theory + Practical Every Session
+</div>
+
+</body>
+</html>
